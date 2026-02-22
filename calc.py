@@ -1,44 +1,52 @@
-def calculator():
-   
-    while True:
-        try:
-            
-            expression = input("Enter expression: ").strip()
-            
-           
-            if expression.lower() in ['quit', 'exit', 'q']:
-                print("Goodbye!")
-                break
-            
-            # Evaluate the expression
-            result = eval(expression)
-            print(f"Result: {result}")
-            print()
-            
-        except ZeroDivisionError:
-            print("Error: Division by zero!")
-            print()
-        except SyntaxError:
-            print("Error: Invalid expression. Please check your syntax.")
-            print()
-        except Exception as e:
-            print(f"Error: {e}")
-            print()
+print("calc:")
+def operation(a, b, op):
+    if op == '+':
+        return a + b
+    elif op == '-':
+        return a - b
+    elif op == '*':
+        return a * b
+    elif op == '/':
+        if b != 0:
+            return a / b
+        else:
+            raise ZeroDivisionError("Division by zero")
+    else:
+        raise ValueError("Invalid operator")
 
-
-def test_expression():
-    """Test the specific expression 2+3*4/5"""
-    expression = "2+3*4/5"
-    result = eval(expression)
-    print(f"Testing: {expression}")
-    print(f"Result: {result}")
+def calculator(l):
+    i = 0
+    while i < len(l):
+        if l[i] in ('*', '/'):
+            left = float(l[i-1])
+            right = float(l[i+1])
+            result = operation(left, right, l[i])
+            l[i-1:i+2] = [result]
+            i -= 1
+        else:
+            i += 1
+    
+    result = float(l[0])
+    i = 1
+    while i < len(l):
+        op = l[i]
+        num = float(l[i+1])
+        result = operation(result, num, op)
+        i += 2
+    
     return result
 
-if __name__ == "__main__":
-    
-    print("Testing your expression:")
-    test_result = test_expression()
-    print()
-    
-    
-    calculator()
+a = input()
+l = []
+num = ''
+for ch in a:
+    if ch in "+-*/":
+        if num:
+            l.append(num)
+            num =""
+        l.append(ch)
+    else:
+        num += ch
+if num:
+    l.append(num)
+print("Result:", calculator(l))
